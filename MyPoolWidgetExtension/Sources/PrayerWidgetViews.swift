@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import UIKit
 import WidgetKit
 
 struct PrayerWidgetEntryView: View {
@@ -95,6 +96,8 @@ struct MediumPrayerWidgetView: View {
                     Text("Next Prayer: \(next.name)")
                         .font(.system(size: 15, weight: .bold, design: .rounded))
                         .foregroundStyle(PrayerTheme.deepText)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
 
                     Text(next.remainingTimeString(from: entry.date))
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
@@ -106,19 +109,38 @@ struct MediumPrayerWidgetView: View {
 
                     Spacer(minLength: 0)
 
-                    HStack(spacing: 8) {
-                        TimePill(title: "Start", value: next.formattedTime(next.startTime ?? next.iqamaTime))
-                        TimePill(title: "Iqama", value: next.formattedTime(next.iqamaTime))
+                    GeometryReader { proxy in
+                        let spacing: CGFloat = 5
+                        // Start chip gets the full share, Iqama a slightly smaller share —
+                        // just enough size difference to read as "bigger/smaller" without
+                        // either one running out of room to show its full time.
+                        let startWidth = (proxy.size.width - spacing) / 1.85
+                        let iqamaWidth = startWidth * 0.85
+
+                        HStack(spacing: spacing) {
+                            MediumTimeChip(value: next.formattedTime(next.startTime ?? next.iqamaTime))
+                                .frame(width: startWidth)
+                            MediumTimeChip(value: next.formattedTime(next.iqamaTime))
+                                .frame(width: iqamaWidth)
+                        }
                     }
+                    .frame(height: 30)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(upcoming(after: next, in: day)) { prayer in
-                        UpcomingRow(prayer: prayer)
+                Group {
+                    if let notification = entry.notification, notification.imageFileName != nil {
+                        NotificationImagePanel(entry: notification)
+                    } else {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(upcoming(after: next, in: day)) { prayer in
+                                UpcomingRow(prayer: prayer)
+                            }
+                        }
                     }
                 }
                 .frame(width: 132)
+                .frame(maxHeight: .infinity)
             }
             .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -139,6 +161,24 @@ struct MediumPrayerWidgetView: View {
     }
 }
 
+/// Time-only pill (no "Start"/"Iqama" label) used in the medium widget's
+/// bottom row, where the label text made the times truncate.
+private struct MediumTimeChip: View {
+    let value: String
+
+    var body: some View {
+        Text(value)
+            .font(.system(size: 13, weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.55)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 6)
+            .background(PrayerTheme.cardGradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+}
+
 private struct UpcomingRow: View {
     let prayer: PrayerEntry
 
@@ -154,6 +194,50 @@ private struct UpcomingRow: View {
             Text(prayer.formattedTime(prayer.iqamaTime))
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(PrayerTheme.mutedText)
+        }
+    }
+}
+
+/// Shows the image from the most recently received push, with its title
+/// overlaid at the bottom, in the medium widget's right-hand column.
+private struct NotificationImagePanel: View {
+    let entry: NotificationLogEntry
+
+    var body: some View {
+        GeometryReader { proxy in
+            let inset = min(proxy.size.width, proxy.size.height) * 0.05
+
+            ZStack(alignment: .bottom) {
+                if let fileName = entry.imageFileName,
+                   let url = NotificationLogStore.imageURL(for: fileName),
+                   let data = try? Data(contentsOf: url),
+                   let uiImage = UIImage(data: data) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } else {
+                    Rectangle().fill(PrayerTheme.cardGradient)
+                }
+
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.75)],
+                    startPoint: .center,
+                    endPoint: .bottom
+                )
+
+                if !entry.title.isEmpty {
+                    Text(entry.title)
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(8)
+                }
+            }
+            .frame(width: proxy.size.width - inset * 2, height: proxy.size.height - inset * 2)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
         }
     }
 }

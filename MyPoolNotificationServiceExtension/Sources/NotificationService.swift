@@ -22,12 +22,11 @@ final class NotificationService: UNNotificationServiceExtension {
 
         Task {
             async let refreshResult: PrayerTimesDay? = try? await PrayerTimesService.fetchToday()
-            async let attachment: UNNotificationAttachment? = Self.downloadImageAttachment(from: request.content.userInfo)
+            async let downloadResult: (attachment: UNNotificationAttachment?, savedImageFileName: String?) = Self.downloadImageAttachment(from: request.content.userInfo)
             async let activityHandled: Void = Self.handleActivityAction(from: request.content.userInfo)
 
             if let day = await refreshResult {
                 PrayerTimesCache.save(day)
-                WidgetCenter.shared.reloadAllTimelines()
 
                 // Only fall back to a generated summary if the push didn't already carry its
                 // own custom title/body (e.g. a silent, alert-less push).
@@ -41,11 +40,18 @@ final class NotificationService: UNNotificationServiceExtension {
                 }
             }
 
-            if let attachment = await attachment {
+            let (attachment, savedImageFileName) = await downloadResult
+            if let attachment {
                 mutableContent.attachments = [attachment]
             }
 
             await activityHandled
+
+            if !mutableContent.title.isEmpty || !mutableContent.body.isEmpty || savedImageFileName != nil {
+                NotificationLogStore.append(title: mutableContent.title, body: mutableContent.body, imageFileName: savedImageFileName)
+            }
+
+            WidgetCenter.shared.reloadAllTimelines()
             deliver()
         }
     }
@@ -62,22 +68,27 @@ final class NotificationService: UNNotificationServiceExtension {
     }
 
     /// Looks for an image URL under our own `imageUrl` data key, falling back to Firebase's
-    /// `fcm_options.image` convention, downloads it, and wraps it as a notification attachment.
-    private static func downloadImageAttachment(from userInfo: [AnyHashable: Any]) async -> UNNotificationAttachment? {
-        guard let urlString = imageURLString(from: userInfo), let url = URL(string: urlString) else { return nil }
+    /// `fcm_options.image` convention, downloads it once, and both wraps it as a notification
+    /// attachment (for the banner) and copies it into the App Group container (so the widget
+    /// and notification log can keep showing it after the attachment's tmp file is gone).
+    private static func downloadImageAttachment(from userInfo: [AnyHashable: Any]) async -> (attachment: UNNotificationAttachment?, savedImageFileName: String?) {
+        guard let urlString = imageURLString(from: userInfo), let url = URL(string: urlString) else { return (nil, nil) }
 
         do {
             let (tempURL, _) = try await URLSession.shared.download(from: url)
             let fileExtension = url.pathExtension.isEmpty ? "jpg" : url.pathExtension
+            let savedImageFileName = NotificationLogStore.saveImage(fromTemporaryURL: tempURL, fileExtension: fileExtension)
+
             let destination = tempURL.deletingLastPathComponent()
                 .appendingPathComponent(UUID().uuidString)
                 .appendingPathExtension(fileExtension)
             try FileManager.default.moveItem(at: tempURL, to: destination)
-            return try UNNotificationAttachment(identifier: "image", url: destination, options: nil)
+            let attachment = try UNNotificationAttachment(identifier: "image", url: destination, options: nil)
+            return (attachment, savedImageFileName)
         } catch {
             // Best effort: a failed/slow image download should never block the rest of the
             // notification (prayer refresh, title/body) from being delivered.
-            return nil
+            return (nil, nil)
         }
     }
 

@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @StateObject private var viewModel = PrayersTimeViewModel()
     @ObservedObject private var pushTokenStore = PushTokenStore.shared
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var notificationLog: [NotificationLogEntry] = []
 
     var body: some View {
         NavigationStack {
@@ -49,14 +52,26 @@ struct ContentView: View {
                     if let day = viewModel.day {
                         LiveActivityDebugCard(day: day)
                     }
+
+                    NotificationLogCard(entries: notificationLog)
                 }
                 .padding(20)
             }
-            .refreshable { await viewModel.refresh() }
+            .refreshable {
+                await viewModel.refresh()
+                notificationLog = NotificationLogStore.loadAll()
+            }
             .background(PrayerTheme.backgroundGradient.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
         }
-        .task { await viewModel.loadIfNeeded() }
+        .task {
+            await viewModel.loadIfNeeded()
+            notificationLog = NotificationLogStore.loadAll()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            notificationLog = NotificationLogStore.loadAll()
+        }
     }
 
     private var header: some View {
@@ -234,6 +249,85 @@ private struct LiveActivityDebugCard: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+private struct NotificationLogCard: View {
+    let entries: [NotificationLogEntry]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("NOTIFICATION LOG")
+                .font(.system(size: 10, weight: .bold))
+                .tracking(1.0)
+                .foregroundStyle(PrayerTheme.mutedText)
+
+            if entries.isEmpty {
+                Text("No notifications received yet.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(PrayerTheme.mutedText)
+            } else {
+                VStack(spacing: 10) {
+                    ForEach(entries) { entry in
+                        NotificationLogRow(entry: entry)
+                    }
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+private struct NotificationLogRow: View {
+    let entry: NotificationLogEntry
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            thumbnail
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.title.isEmpty ? "(No title)" : entry.title)
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .foregroundStyle(PrayerTheme.deepText)
+
+                if !entry.body.isEmpty {
+                    Text(entry.body)
+                        .font(.system(size: 12))
+                        .foregroundStyle(PrayerTheme.mutedText)
+                        .lineLimit(2)
+                }
+
+                Text(entry.date.formatted(date: .abbreviated, time: .shortened))
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(PrayerTheme.mutedText.opacity(0.8))
+            }
+
+            Spacer(minLength: 0)
+        }
+    }
+
+    @ViewBuilder
+    private var thumbnail: some View {
+        if let fileName = entry.imageFileName,
+           let url = NotificationLogStore.imageURL(for: fileName),
+           let data = try? Data(contentsOf: url),
+           let uiImage = UIImage(data: data) {
+            Image(uiImage: uiImage)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: 48, height: 48)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        } else {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(PrayerTheme.cardGradient)
+                .frame(width: 48, height: 48)
+                .overlay {
+                    Image(systemName: "bell.fill")
+                        .foregroundStyle(.white)
+                }
+        }
     }
 }
 

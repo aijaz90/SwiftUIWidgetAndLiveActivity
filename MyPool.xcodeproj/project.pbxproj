@@ -58,6 +58,23 @@
 		EE659D24DCE4ECE3169932C6 /* MyPoolNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MyPoolNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4BC6E678302DE5C800842C8A /* Exceptions for "MyPool" folder in "MyPoolWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = D62FFDB0615B3810C819E56C /* MyPoolWidgetExtension */;
+		};
+		4BC6E679302DE5C800842C8A /* Exceptions for "MyPool" folder in "MyPoolNotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = 6956AC0FDAF2866CFBF0A690 /* MyPoolNotificationServiceExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		633A68E2B87F00F9E47837E5 /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -76,6 +93,10 @@
 		};
 		B49C2D12302A561C005C15AF /* MyPool */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4BC6E678302DE5C800842C8A /* Exceptions for "MyPool" folder in "MyPoolWidgetExtension" target */,
+				4BC6E679302DE5C800842C8A /* Exceptions for "MyPool" folder in "MyPoolNotificationServiceExtension" target */,
+			);
 			path = MyPool;
 			sourceTree = "<group>";
 		};

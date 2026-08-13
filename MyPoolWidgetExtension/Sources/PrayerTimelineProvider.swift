@@ -32,15 +32,16 @@ struct PrayerTimelineProvider: TimelineProvider {
     }
 
     private func makeEntry() async -> PrayerWidgetEntry {
+        let notification = NotificationLogStore.latest()
         do {
             let fresh = try await PrayerTimesService.fetchToday()
             PrayerTimesCache.save(fresh)
-            return PrayerWidgetEntry(date: Date(), day: fresh, errorMessage: nil)
+            return PrayerWidgetEntry(date: Date(), day: fresh, errorMessage: nil, notification: notification)
         } catch {
             if let cached = PrayerTimesCache.load() {
-                return PrayerWidgetEntry(date: Date(), day: cached.day, errorMessage: nil)
+                return PrayerWidgetEntry(date: Date(), day: cached.day, errorMessage: nil, notification: notification)
             }
-            return PrayerWidgetEntry(date: Date(), day: nil, errorMessage: "Unable to load prayer times")
+            return PrayerWidgetEntry(date: Date(), day: nil, errorMessage: "Unable to load prayer times", notification: notification)
         }
     }
 
@@ -63,7 +64,7 @@ struct PrayerTimelineProvider: TimelineProvider {
         for minutes in boundaryMinutes.sorted() {
             guard let boundaryDate = calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: now),
                   boundaryDate > now else { continue }
-            entries.append(PrayerWidgetEntry(date: boundaryDate, day: day, errorMessage: nil))
+            entries.append(PrayerWidgetEntry(date: boundaryDate, day: day, errorMessage: nil, notification: entry.notification))
         }
         entries.sort { $0.date < $1.date }
 
