@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MyPool · Live Activity Tester</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #7FE0C4 0%, #A8ECD8 45%, #FFFFFF 100%);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(9, 84, 68, 0.15);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0a5c49;
+    text-decoration: none;
+    opacity: 0.8;
+  }
+  .back:hover { opacity: 1; }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: #063d31;
+  }
+  p.subtitle {
+    margin: 0 0 28px;
+    color: #0a5c49;
+    opacity: 0.75;
+    font-size: 14px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #0a5c49;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 18px; }
+  input[type="text"], input[type="datetime-local"], select, textarea {
+    width: 100%;
+    border: 1px solid rgba(9, 84, 68, 0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: #063d31;
+  }
+  textarea#token { min-height: 70px; font-family: ui-monospace, monospace; font-size: 12px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #1FAE86; }
+  .row { display: flex; gap: 16px; }
+  .row .field { flex: 1; }
+  .buttons { display: flex; gap: 12px; margin-top: 8px; }
+  button {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+  }
+  button#startBtn { background: linear-gradient(135deg, #17A589, #0E8C74); }
+  button#endBtn { background: linear-gradient(135deg, #E15656, #B93B3B); }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #result {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+    display: none;
+  }
+  #result.ok { display: block; background: #E4F8F1; color: #0a5c3f; border: 1px solid #9FE3C7; }
+  #result.err { display: block; background: #FDECEC; color: #7a1f1f; border: 1px solid #F3B7B7; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <a class="back" href="/index.html">&larr; Back to Notification Tester</a>
+    <h1>MyPool · Live Activity Tester</h1>
+    <p class="subtitle">Starts (or ends) the "prayer time started" Live Activity on a device — mosque name, start/iqama boxes, and a live progress bar.</p>
+
+    <form id="form">
+      <div class="field">
+        <label for="token">Device FCM Token</label>
+        <textarea id="token" placeholder="Paste the token copied from the MyPool app" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="mosqueName">Mosque Name</label>
+        <input type="text" id="mosqueName" value="Al-Noor Mosque" required />
+      </div>
+
+      <div class="field">
+        <label for="prayerName">Prayer</label>
+        <select id="prayerName">
+          <option>Fajr</option>
+          <option>Dhuhr</option>
+          <option>Asr</option>
+          <option>Maghrib</option>
+          <option>Isha</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="startTime">Start Time</label>
+          <input type="datetime-local" id="startTime" required />
+        </div>
+        <div class="field">
+          <label for="iqamaTime">Iqama Time</label>
+          <input type="datetime-local" id="iqamaTime" required />
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" id="startBtn">Start Live Activity</button>
+        <button type="button" id="endBtn">End Live Activity</button>
+      </div>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+  const resultEl = document.getElementById('result');
+  const startBtn = document.getElementById('startBtn');
+  const endBtn = document.getElementById('endBtn');
+
+  // Recommended defaults: starts now, iqama 20 minutes later (typical prayer gap).
+  function toLocalInputValue(date) {
+    const offset = date.getTimezoneOffset();
+    const local = new Date(date.getTime() - offset * 60000);
+    return local.toISOString().slice(0, 16);
+  }
+  const now = new Date();
+  document.getElementById('startTime').value = toLocalInputValue(now);
+  document.getElementById('iqamaTime').value = toLocalInputValue(new Date(now.getTime() + 20 * 60000));
+
+  function showResult(ok, payload) {
+    resultEl.className = ok ? 'ok' : 'err';
+    resultEl.textContent = (ok ? 'Sent ✓\n' : '') + JSON.stringify(payload, null, 2);
+  }
+
+  async function sendActivity(action) {
+    const token = document.getElementById('token').value.trim();
+    if (!token) {
+      showResult(false, { message: 'Device FCM Token is required' });
+      return;
+    }
+
+    const body = { token, action };
+    if (action === 'start') {
+      body.mosqueName = document.getElementById('mosqueName').value.trim();
+      body.prayerName = document.getElementById('prayerName').value;
+      body.startTime = new Date(document.getElementById('startTime').value).toISOString();
+      body.iqamaTime = new Date(document.getElementById('iqamaTime').value).toISOString();
+    }
+
+    startBtn.disabled = true;
+    endBtn.disabled = true;
+    try {
+      const res = await fetch('/notifications/send-activity', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json();
+      showResult(res.ok, json);
+    } catch (err) {
+      showResult(false, { message: 'Request failed: ' + err.message });
+    } finally {
+      startBtn.disabled = false;
+      endBtn.disabled = false;
+    }
+  }
+
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendActivity('start');
+  });
+  endBtn.addEventListener('click', () => sendActivity('end'));
+</script>
+</body>
+</html>

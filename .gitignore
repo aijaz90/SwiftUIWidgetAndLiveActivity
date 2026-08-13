@@ -1,0 +1,18 @@
+# Secrets — never commit service account / credential files
+*firebase-adminsdk*.json
+*service-account*.json
+*.p8
+*.pem
+*.key
+.env
+.env.*
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# Node
+node_modules/
+dist/
+poolBackend/dist/

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MyPool · Push Notification Tester</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #7FE0C4 0%, #A8ECD8 45%, #FFFFFF 100%);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(9, 84, 68, 0.15);
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: #063d31;
+  }
+  p.subtitle {
+    margin: 0 0 28px;
+    color: #0a5c49;
+    opacity: 0.75;
+    font-size: 14px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #0a5c49;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 18px; }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1px solid rgba(9, 84, 68, 0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: #063d31;
+    resize: vertical;
+  }
+  textarea#token { min-height: 70px; font-family: ui-monospace, monospace; font-size: 12px; }
+  textarea#data { min-height: 60px; font-family: ui-monospace, monospace; font-size: 12px; }
+  input:focus, textarea:focus { outline: 2px solid #1FAE86; }
+  .row { display: flex; gap: 16px; }
+  .row .field { flex: 1; }
+  .checks { display: flex; gap: 20px; margin-bottom: 24px; }
+  .checks label { display: flex; align-items: center; gap: 8px; text-transform: none; font-weight: 600; font-size: 13px; opacity: 1; }
+  button {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #17A589, #0E8C74);
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #result {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+    display: none;
+  }
+  #result.ok { display: block; background: #E4F8F1; color: #0a5c3f; border: 1px solid #9FE3C7; }
+  #result.err { display: block; background: #FDECEC; color: #7a1f1f; border: 1px solid #F3B7B7; }
+  .nav-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0a5c49;
+    text-decoration: none;
+    opacity: 0.8;
+  }
+  .nav-link:hover { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <a class="nav-link" href="/activity.html">Live Activity Tester &rarr;</a>
+    <h1>MyPool · Push Notification Tester</h1>
+    <p class="subtitle">Send a customised FCM push to a single device token. Points at your local poolBackend.</p>
+
+    <form id="form">
+      <div class="field">
+        <label for="token">Device FCM Token</label>
+        <textarea id="token" placeholder="Paste the token copied from the MyPool app" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="title">Title</label>
+        <input type="text" id="title" placeholder="Prayer Times Updated" required />
+      </div>
+
+      <div class="field">
+        <label for="body">Body</label>
+        <textarea id="body" placeholder="Maghrib iqama moved to 7:20 PM" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="imageUrl">Image URL (optional)</label>
+        <input type="text" id="imageUrl" placeholder="https://example.com/photo.jpg" />
+      </div>
+
+      <div class="field">
+        <label for="data">Extra Data (optional JSON)</label>
+        <textarea id="data" placeholder='{"reason":"schedule-change"}'></textarea>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="mutableContent" checked /> mutable-content</label>
+        <label><input type="checkbox" id="contentAvailable" /> content-available</label>
+      </div>
+
+      <button type="submit" id="submitBtn">Send Notification</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+  const form = document.getElementById('form');
+  const resultEl = document.getElementById('result');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    resultEl.className = '';
+    resultEl.textContent = '';
+
+    let data;
+    const rawData = document.getElementById('data').value.trim();
+    if (rawData) {
+      try {
+        data = JSON.parse(rawData);
+      } catch (err) {
+        resultEl.className = 'err';
+        resultEl.textContent = 'Extra Data is not valid JSON: ' + err.message;
+        return;
+      }
+    }
+
+    const imageUrl = document.getElementById('imageUrl').value.trim();
+
+    const payload = {
+      token: document.getElementById('token').value.trim(),
+      title: document.getElementById('title').value.trim(),
+      body: document.getElementById('body').value.trim(),
+      imageUrl: imageUrl || undefined,
+      data,
+      mutableContent: document.getElementById('mutableContent').checked,
+      contentAvailable: document.getElementById('contentAvailable').checked,
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('/notifications/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+
+      if (!res.ok) {
+        resultEl.className = 'err';
+        resultEl.textContent = JSON.stringify(json, null, 2);
+      } else {
+        resultEl.className = 'ok';
+        resultEl.textContent = 'Sent ✓\n' + JSON.stringify(json, null, 2);
+      }
+    } catch (err) {
+      resultEl.className = 'err';
+      resultEl.textContent = 'Request failed: ' + err.message;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Notification';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17155E100C65CFDD16D946AE /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D804765036D900F4B54DA3E9 /* FirebaseCore */; };
+		6F92155E0E6BFCD4CA90F3AF /* MyPoolNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 95DF5FE187DA131D2BFA5727 /* MyPoolNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7C42E031A98B2182794EB070 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B4954B42934D70EA8FD7D06 /* Foundation.framework */; };
+		892DF9EAC137479C9165B0F0 /* MyPoolWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0C69010BB417C139520F52FB /* MyPoolWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A46BFEEE3BD870351BA05DAC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B4954B42934D70EA8FD7D06 /* Foundation.framework */; };
+		CA65669DE00DD106894A191D /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 7B5A0C5533B4A4B384BF43F8 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8EA73581B0C71E6F67471C68 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B49C2D08302A561C005C15AF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D62FFDB0615B3810C819E56C;
+			remoteInfo = MyPoolWidgetExtension;
+		};
+		E4BBABB2BD063364B8D5A089 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B49C2D08302A561C005C15AF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6956AC0FDAF2866CFBF0A690;
+			remoteInfo = MyPoolNotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0008FF3C489889B5647D7370 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				892DF9EAC137479C9165B0F0 /* MyPoolWidgetExtension.appex in Embed Foundation Extensions */,
+				6F92155E0E6BFCD4CA90F3AF /* MyPoolNotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0C69010BB417C139520F52FB /* MyPoolWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyPoolWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B4954B42934D70EA8FD7D06 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		652870962B49D7CA56BAB1FF /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		95DF5FE187DA131D2BFA5727 /* MyPoolNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyPoolNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A5D82FC6D918B5F10DDE4CF /* MyPoolWidgetExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MyPoolWidgetExtension.entitlements; sourceTree = "<group>"; };
+		AC1E9DCD1CE5056A6D14E046 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B49C2D10302A561C005C15AF /* MyPool.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyPool.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE659D24DCE4ECE3169932C6 /* MyPoolNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MyPoolNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		633A68E2B87F00F9E47837E5 /* Sources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		6A5B47656CE1CE897930AE1E /* Sources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		AA9192B95D6DFF02FE80F2BB /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B49C2D12302A561C005C15AF /* MyPool */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MyPool;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0BC3FBD58781228F6B8E4CCE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A46BFEEE3BD870351BA05DAC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A83D67F0CB07FFBE4DD1F062 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C42E031A98B2182794EB070 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B49C2D0D302A561C005C15AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17155E100C65CFDD16D946AE /* FirebaseCore in Frameworks */,
+				CA65669DE00DD106894A191D /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		648DF733291CD136E18DA211 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				5B4954B42934D70EA8FD7D06 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		7633B53231F74A4408C996C1 /* MyPoolWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				652870962B49D7CA56BAB1FF /* Info.plist */,
+				9A5D82FC6D918B5F10DDE4CF /* MyPoolWidgetExtension.entitlements */,
+				6A5B47656CE1CE897930AE1E /* Sources */,
+			);
+			path = MyPoolWidgetExtension;
+			sourceTree = "<group>";
+		};
+		AFEB23F31428F2D25B880718 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				648DF733291CD136E18DA211 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B49C2D07302A561C005C15AF = {
+			isa = PBXGroup;
+			children = (
+				B49C2D12302A561C005C15AF /* MyPool */,
+				AA9192B95D6DFF02FE80F2BB /* Shared */,
+				B49C2D11302A561C005C15AF /* Products */,
+				AFEB23F31428F2D25B880718 /* Frameworks */,
+				7633B53231F74A4408C996C1 /* MyPoolWidgetExtension */,
+				EDAB1ED2E2D3AFA3C856F5D2 /* MyPoolNotificationServiceExtension */,
+			);
+			sourceTree = "<group>";
+		};
+		B49C2D11302A561C005C15AF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B49C2D10302A561C005C15AF /* MyPool.app */,
+				0C69010BB417C139520F52FB /* MyPoolWidgetExtension.appex */,
+				95DF5FE187DA131D2BFA5727 /* MyPoolNotificationServiceExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EDAB1ED2E2D3AFA3C856F5D2 /* MyPoolNotificationServiceExtension */ = {
+			isa = PBXGroup;
+			children = (
+				AC1E9DCD1CE5056A6D14E046 /* Info.plist */,
+				EE659D24DCE4ECE3169932C6 /* MyPoolNotificationServiceExtension.entitlements */,
+				633A68E2B87F00F9E47837E5 /* Sources */,
+			);
+			path = MyPoolNotificationServiceExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6956AC0FDAF2866CFBF0A690 /* MyPoolNotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32E4E250D3FA24C2481514C3 /* Build configuration list for PBXNativeTarget "MyPoolNotificationServiceExtension" */;
+			buildPhases = (
+				38FED70274B6937B33B968B6 /* Sources */,
+				0BC3FBD58781228F6B8E4CCE /* Frameworks */,
+				512919229D52A17D0F51DE46 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				633A68E2B87F00F9E47837E5 /* Sources */,
+				AA9192B95D6DFF02FE80F2BB /* Shared */,
+			);
+			name = MyPoolNotificationServiceExtension;
+			productName = MyPoolNotificationServiceExtension;
+			productReference = 95DF5FE187DA131D2BFA5727 /* MyPoolNotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B49C2D0F302A561C005C15AF /* MyPool */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B49C2D1B302A561E005C15AF /* Build configuration list for PBXNativeTarget "MyPool" */;
+			buildPhases = (
+				B49C2D0C302A561C005C15AF /* Sources */,
+				B49C2D0D302A561C005C15AF /* Frameworks */,
+				B49C2D0E302A561C005C15AF /* Resources */,
+				0008FF3C489889B5647D7370 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5F405CB7746CF47023AEAC50 /* PBXTargetDependency */,
+				11829D8674B2B89D183B4A98 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA9192B95D6DFF02FE80F2BB /* Shared */,
+				B49C2D12302A561C005C15AF /* MyPool */,
+			);
+			name = MyPool;
+			packageProductDependencies = (
+				D804765036D900F4B54DA3E9 /* FirebaseCore */,
+				7B5A0C5533B4A4B384BF43F8 /* FirebaseMessaging */,
+			);
+			productName = MyPool;
+			productReference = B49C2D10302A561C005C15AF /* MyPool.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D62FFDB0615B3810C819E56C /* MyPoolWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 089A9829C84622D3CE6DED6E /* Build configuration list for PBXNativeTarget "MyPoolWidgetExtension" */;
+			buildPhases = (
+				47C4A85D3177A355F8924EC1 /* Sources */,
+				A83D67F0CB07FFBE4DD1F062 /* Frameworks */,
+				1FA155D76AE6DDCE655ABFCB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6A5B47656CE1CE897930AE1E /* Sources */,
+				AA9192B95D6DFF02FE80F2BB /* Shared */,
+			);
+			name = MyPoolWidgetExtension;
+			productName = MyPoolWidgetExtension;
+			productReference = 0C69010BB417C139520F52FB /* MyPoolWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B49C2D08302A561C005C15AF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					6956AC0FDAF2866CFBF0A690 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					B49C2D0F302A561C005C15AF = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					D62FFDB0615B3810C819E56C = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = B49C2D0B302A561C005C15AF /* Build configuration list for PBXProject "MyPool" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B49C2D07302A561C005C15AF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F321498BF94D71F32187DA49 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B49C2D11302A561C005C15AF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B49C2D0F302A561C005C15AF /* MyPool */,
+				D62FFDB0615B3810C819E56C /* MyPoolWidgetExtension */,
+				6956AC0FDAF2866CFBF0A690 /* MyPoolNotificationServiceExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1FA155D76AE6DDCE655ABFCB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		512919229D52A17D0F51DE46 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B49C2D0E302A561C005C15AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		38FED70274B6937B33B968B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47C4A85D3177A355F8924EC1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B49C2D0C302A561C005C15AF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		11829D8674B2B89D183B4A98 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MyPoolNotificationServiceExtension;
+			target = 6956AC0FDAF2866CFBF0A690 /* MyPoolNotificationServiceExtension */;
+			targetProxy = E4BBABB2BD063364B8D5A089 /* PBXContainerItemProxy */;
+		};
+		5F405CB7746CF47023AEAC50 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MyPoolWidgetExtension;
+			target = D62FFDB0615B3810C819E56C /* MyPoolWidgetExtension */;
+			targetProxy = 8EA73581B0C71E6F67471C68 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		762F60C74F41D014FC0B1095 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MyPoolNotificationServiceExtension/MyPoolNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyPoolNotificationServiceExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolNotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9210B5544567D3C1DD01119B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MyPoolWidgetExtension/MyPoolWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyPoolWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Prayer Times";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AB4349757BD7FE5EEAC697D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MyPoolNotificationServiceExtension/MyPoolNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyPoolNotificationServiceExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolNotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B49C2D19302A561E005C15AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B49C2D1A302A561E005C15AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B49C2D1C302A561E005C15AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MyPool/MyPool.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyPool-Info-Additions.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B49C2D1D302A561E005C15AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MyPool/MyPool.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MyPool-Info-Additions.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CC4EEF04D21424A02016F134 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MyPoolWidgetExtension/MyPoolWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PUB225UV6R;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyPoolWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Prayer Times";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		089A9829C84622D3CE6DED6E /* Build configuration list for PBXNativeTarget "MyPoolWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9210B5544567D3C1DD01119B /* Release */,
+				CC4EEF04D21424A02016F134 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		32E4E250D3FA24C2481514C3 /* Build configuration list for PBXNativeTarget "MyPoolNotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				762F60C74F41D014FC0B1095 /* Release */,
+				AB4349757BD7FE5EEAC697D8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B49C2D0B302A561C005C15AF /* Build configuration list for PBXProject "MyPool" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B49C2D19302A561E005C15AF /* Debug */,
+				B49C2D1A302A561E005C15AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B49C2D1B302A561E005C15AF /* Build configuration list for PBXNativeTarget "MyPool" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B49C2D1C302A561E005C15AF /* Debug */,
+				B49C2D1D302A561E005C15AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F321498BF94D71F32187DA49 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7B5A0C5533B4A4B384BF43F8 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F321498BF94D71F32187DA49 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		D804765036D900F4B54DA3E9 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F321498BF94D71F32187DA49 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B49C2D08302A561C005C15AF /* Project object */;
+}
