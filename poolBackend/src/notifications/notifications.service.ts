@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadGatewayException, BadRequestException, GoneException, Injectable, Logger } from '@nestjs/common';
 import * as admin from 'firebase-admin';
 import { FirebaseService } from '../firebase/firebase.service';
 import { SendActivityDto } from './dto/send-activity.dto';
@@ -49,7 +49,7 @@ export class NotificationsService {
       return { messageId };
     } catch (error) {
       this.logger.error('Failed to send notification', error as Error);
-      throw error;
+      throw toHttpException(error);
     }
   }
 
@@ -109,7 +109,30 @@ export class NotificationsService {
       return { messageId };
     } catch (error) {
       this.logger.error('Failed to send activity notification', error as Error);
-      throw error;
+      throw toHttpException(error);
     }
   }
+}
+
+// Firebase Admin throws plain Errors (not NestJS HttpExceptions) for send failures, so the
+// default exception filter turns them into an opaque 500 with no detail. Surface the real
+// reason (e.g. a stale/unregistered device token) as a proper 4xx instead.
+function toHttpException(error: unknown): Error {
+  const code = (error as { code?: string })?.code;
+  const message = error instanceof Error ? error.message : 'Failed to send notification';
+
+  if (code === 'messaging/registration-token-not-registered') {
+    return new GoneException('This device token is no longer registered — the app was likely reinstalled or notifications were revoked. Get a fresh token from the running app.');
+  }
+  if (code === 'messaging/third-party-auth-error') {
+    return new BadGatewayException(
+      'Firebase rejected the request with the APNs server (Invalid APNs credential). This is a Firebase project config issue, not a bad token: ' +
+        'in the Firebase Console, go to Project Settings → Cloud Messaging → Apple app configuration, and upload a valid APNs Authentication Key ' +
+        '(.p8) or renew the APNs certificate for this app\'s bundle ID. This is expected right after switching Firebase projects until that key is uploaded.',
+    );
+  }
+  if (code === 'messaging/invalid-registration-token' || code === 'messaging/invalid-argument') {
+    return new BadRequestException(`Invalid device token or payload: ${message}`);
+  }
+  return error instanceof Error ? error : new BadRequestException(message);
 }

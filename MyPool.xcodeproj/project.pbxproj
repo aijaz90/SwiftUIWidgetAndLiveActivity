@@ -378,7 +378,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPoolNotificationServiceExtension/MyPoolNotificationServiceExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPoolNotificationServiceExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
@@ -388,7 +388,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolNotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO.MyPoolNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -409,7 +409,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPoolWidgetExtension/MyPoolWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPoolWidgetExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Prayer Times";
@@ -420,7 +420,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO.MyPoolWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -440,7 +440,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPoolNotificationServiceExtension/MyPoolNotificationServiceExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPoolNotificationServiceExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
@@ -450,7 +450,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolNotificationService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO.MyPoolNotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -499,7 +499,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -563,7 +563,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -593,7 +593,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPool/MyPool.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyPool-Info-Additions.plist";
@@ -607,7 +607,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -627,7 +627,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPool/MyPool.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MyPool-Info-Additions.plist";
@@ -641,7 +641,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -661,7 +661,7 @@
 				CODE_SIGN_ENTITLEMENTS = MyPoolWidgetExtension/MyPoolWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PUB225UV6R;
+				DEVELOPMENT_TEAM = JHH96A9NRM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPoolWidgetExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Prayer Times";
@@ -672,7 +672,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPool.MyPoolWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ai.liveactnNavstrpracticetonTpool.MyPoolO.MyPoolWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
