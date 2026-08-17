@@ -20,7 +20,7 @@ struct PrayerWidgetEntryView: View {
             SmallPrayerWidgetView(entry: entry)
         case .systemMedium:
             MediumPrayerWidgetView(entry: entry)
-        case .systemLarge:
+        case .systemLarge, .systemExtraLarge:
             LargePrayerWidgetView(entry: entry)
         case .accessoryCircular:
             CircularPrayerWidgetView(entry: entry)
@@ -313,23 +313,47 @@ struct CircularPrayerWidgetView: View {
     let entry: PrayerWidgetEntry
 
     var body: some View {
-        if let next = entry.day?.nextPrayer(after: entry.date) {
-            VStack(spacing: 2) {
+        if let day = entry.day, let next = day.nextPrayer(after: entry.date) {
+            Gauge(value: progress(through: day, at: entry.date)) {
                 Image(systemName: next.symbolName)
-                    .font(.system(size: 14, weight: .semibold))
-                    .widgetAccentable()
-                Text(next.name)
-                    .font(.system(size: 11, weight: .bold))
-                Text(next.remainingTimeString(from: entry.date))
-                    .font(.system(size: 9, weight: .medium))
-                    .minimumScaleFactor(0.7)
+            } currentValueLabel: {
+                VStack(spacing: 0) {
+                    Text(next.name)
+                        .font(.system(size: 10, weight: .bold))
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(1)
+                    Text(next.remainingTimeString(from: entry.date))
+                        .font(.system(size: 9, weight: .medium))
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(1)
+                }
             }
+            .gaugeStyle(.accessoryCircularCapacity)
+            .widgetAccentable()
             .containerBackground(for: .widget) { Color.clear }
         } else {
             Image(systemName: "moon.stars.fill")
                 .widgetAccentable()
                 .containerBackground(for: .widget) { Color.clear }
         }
+    }
+
+    /// Fraction of the way through the current prayer "window" — from the last prayer's start
+    /// up to the next one's — so the ring visibly fills as the next prayer approaches.
+    private func progress(through day: PrayerTimesDay, at now: Date, calendar: Calendar = .current) -> Double {
+        guard let current = day.currentPrayer(at: now, calendar: calendar),
+              let next = day.nextPrayer(after: now, calendar: calendar) else { return 0 }
+
+        let nowMinutes = calendar.component(.hour, from: now) * 60 + calendar.component(.minute, from: now)
+        var start = current.sortMinutes
+        var end = next.sortMinutes
+        var elapsedNow = nowMinutes
+        if end <= start { end += 24 * 60 }
+        if elapsedNow < start { elapsedNow += 24 * 60 }
+
+        let span = max(end - start, 1)
+        let elapsed = min(max(elapsedNow - start, 0), span)
+        return Double(elapsed) / Double(span)
     }
 }
 
@@ -344,8 +368,18 @@ struct RectangularPrayerWidgetView: View {
                 Text("Next Prayer: \(next.name)")
                     .font(.system(size: 14, weight: .bold))
                     .widgetAccentable()
+                    .lineLimit(1)
+
                 Text(next.remainingTimeString(from: entry.date))
                     .font(.system(size: 12, weight: .semibold))
+
+                HStack(spacing: 10) {
+                    Label(next.formattedTime(next.startTime ?? next.iqamaTime), systemImage: "sunrise")
+                    Label(next.formattedTime(next.iqamaTime), systemImage: "bell")
+                }
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
             }
             .containerBackground(for: .widget) { Color.clear }
         } else {

@@ -60,11 +60,20 @@ struct PrayerTimelineProvider: TimelineProvider {
             boundaryMinutes.insert(PrayerEntry.minutes(from: prayer.iqamaTime))
         }
 
-        var entries = [entry]
+        let seedEntry = PrayerWidgetEntry(
+            date: entry.date,
+            day: entry.day,
+            errorMessage: entry.errorMessage,
+            notification: entry.notification,
+            relevance: relevance(for: day, at: entry.date, calendar: calendar)
+        )
+
+        var entries = [seedEntry]
         for minutes in boundaryMinutes.sorted() {
             guard let boundaryDate = calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: now),
                   boundaryDate > now else { continue }
-            entries.append(PrayerWidgetEntry(date: boundaryDate, day: day, errorMessage: nil, notification: entry.notification))
+            // A boundary entry *is* a prayer time, so it's maximally relevant for Smart Stack.
+            entries.append(PrayerWidgetEntry(date: boundaryDate, day: day, errorMessage: nil, notification: entry.notification, relevance: TimelineEntryRelevance(score: 100)))
         }
         entries.sort { $0.date < $1.date }
 
@@ -72,5 +81,16 @@ struct PrayerTimelineProvider: TimelineProvider {
             ?? now.addingTimeInterval(3600)
 
         return Timeline(entries: entries, policy: .after(nextRefresh))
+    }
+
+    /// Ramps up as the next prayer approaches (score 100 right at prayer time, decaying to a
+    /// baseline of 30 an hour or more out) so Smart Stack surfaces this widget when it matters.
+    private func relevance(for day: PrayerTimesDay, at now: Date, calendar: Calendar) -> TimelineEntryRelevance? {
+        guard let next = day.nextPrayer(after: now, calendar: calendar) else { return nil }
+        let nowMinutes = calendar.component(.hour, from: now) * 60 + calendar.component(.minute, from: now)
+        var targetMinutes = next.sortMinutes
+        if targetMinutes < nowMinutes { targetMinutes += 24 * 60 }
+        let minutesUntil = targetMinutes - nowMinutes
+        return TimelineEntryRelevance(score: Float(max(30, 100 - minutesUntil)))
     }
 }

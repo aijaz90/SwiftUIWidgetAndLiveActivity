@@ -27,6 +27,7 @@ struct PrayerTimesWidget: Widget {
             .systemSmall,
             .systemMedium,
             .systemLarge,
+            .systemExtraLarge,
             .accessoryCircular,
             .accessoryRectangular,
             .accessoryInline,
@@ -47,6 +48,12 @@ struct PrayerTimesWidget: Widget {
 }
 
 #Preview(as: .systemLarge) {
+    PrayerTimesWidget()
+} timeline: {
+    PrayerWidgetEntry(date: .now, day: .preview, errorMessage: nil)
+}
+
+#Preview(as: .systemExtraLarge) {
     PrayerTimesWidget()
 } timeline: {
     PrayerWidgetEntry(date: .now, day: .preview, errorMessage: nil)
